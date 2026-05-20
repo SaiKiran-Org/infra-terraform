@@ -1,4 +1,4 @@
-name: CodeQL Security Scan
+name: Security Scan
 
 on:
   push:
@@ -9,8 +9,8 @@ on:
     - cron: '0 6 * * 1'
 
 jobs:
-  terraform-scan:
-    name: Terraform Security Scan
+  trivy-terraform-scan:
+    name: Trivy Terraform Scan
     runs-on: ubuntu-latest
     permissions:
       security-events: write
@@ -20,12 +20,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run tfsec
-        uses: aquasecurity/tfsec-sarif-action@7ded1354d4af7f410b1f18a6408a7d06879f1fc5
+      - name: Run Trivy for Terraform misconfigs
+        uses: aquasecurity/trivy-action@0.28.0
         with:
-          sarif_file: tfsec.sarif
+          scan-type: config
+          scan-ref: .
+          format: sarif
+          output: trivy.sarif
+          exit-code: '0'
 
-      - name: Upload results to GitHub Security tab
+      - name: Upload Trivy results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: tfsec.sarif
+          sarif_file: trivy.sarif
