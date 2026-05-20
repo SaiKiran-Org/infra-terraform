@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run tfsec
-        uses: aquasecurity/tfsec-sarif-action@v0.1.4
+        uses: aquasecurity/tfsec-sarif-action@7ded1354d4af7f410b1f18a6408a7d06879f1fc5
         with:
           sarif_file: tfsec.sarif
 
